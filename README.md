@@ -1,6 +1,9 @@
 # AI Bot IP Ranges
 
 [![Update IP Ranges](https://github.com/rxerium/ai-bot-ip-ranges/actions/workflows/update-ranges.yml/badge.svg)](https://github.com/rxerium/ai-bot-ip-ranges/actions/workflows/update-ranges.yml)
+[![Total Ranges](https://img.shields.io/badge/Total_Ranges-2297-blue)](https://github.com/rxerium/ai-bot-ip-ranges)
+[![Providers](https://img.shields.io/badge/Providers-9-green)](https://github.com/rxerium/ai-bot-ip-ranges)
+[![Last Check](https://img.shields.io/badge/Last_Check-2026--05--23-brightgreen)](https://github.com/rxerium/ai-bot-ip-ranges)
 
 A collection of official IP ranges for AI bot crawlers from major providers.
 
@@ -14,7 +17,16 @@ This repository tracks and aggregates IP address ranges published by AI provider
 - Selective bot blocking
 - Security monitoring
 
-**Last updated:** `2026-05-23T09:01:28.896616Z`
+**Last updated:** `2026-05-23T09:16:13.774655Z`
+
+## Statistics
+
+| Metric | Count |
+|--------|-------|
+| **Total Providers** | 9 |
+| **Total IP Ranges** | 2297 |
+| **Update Frequency** | Weekly (Monday 00:00 UTC) |
+| **Last Check** | 2026-05-23T09:16:13.774655Z |
 
 ## Quick Start
 
@@ -33,11 +45,15 @@ curl -O https://raw.githubusercontent.com/rxerium/ai-bot-ip-ranges/main/ranges/o
 | Provider | File | Range Count |
 |----------|------|-------------|
 | Anthropic | [`ranges/anthropic.txt`](ranges/anthropic.txt) | 20 |
+| Apple | [`ranges/apple.txt`](ranges/apple.txt) | 12 |
+| Commoncrawl | [`ranges/commoncrawl.txt`](ranges/commoncrawl.txt) | 6 |
+| Duckduckgo | [`ranges/duckduckgo.txt`](ranges/duckduckgo.txt) | 320 |
 | Google | [`ranges/google.txt`](ranges/google.txt) | 1625 |
 | Microsoft | [`ranges/microsoft.txt`](ranges/microsoft.txt) | 28 |
+| Mistral | [`ranges/mistral.txt`](ranges/mistral.txt) | 6 |
 | Openai | [`ranges/openai.txt`](ranges/openai.txt) | 268 |
 | Perplexity | [`ranges/perplexity.txt`](ranges/perplexity.txt) | 12 |
-| **All** | [`ranges/all.txt`](ranges/all.txt) | **1953** |
+| **All** | [`ranges/all.txt`](ranges/all.txt) | **2297** |
 
 ## IP Ranges by Provider
 
@@ -70,6 +86,93 @@ curl -O https://raw.githubusercontent.com/rxerium/ai-bot-ip-ranges/main/ranges/o
 ```
 
 **Full list:** [`ranges/anthropic.txt`](ranges/anthropic.txt)
+
+</details>
+
+### Apple
+
+**Total ranges:** 12
+
+<details>
+<summary>View Apple IP ranges</summary>
+
+#### Applebot
+
+- **Source:** [https://search.developer.apple.com/applebot.json](https://search.developer.apple.com/applebot.json)
+- **Last updated:** `2023-10-27T10:00:00.000000`
+- **Range count:** 12
+
+```
+17.22.237.0/24
+17.22.245.0/24
+17.22.253.0/24
+17.241.193.160/27
+17.241.200.160/27
+17.241.208.160/27
+17.241.219.0/24
+17.241.227.0/24
+17.241.75.0/24
+17.246.15.0/24
+... and 2 more
+```
+
+**Full list:** [`ranges/apple.txt`](ranges/apple.txt)
+
+</details>
+
+### Commoncrawl
+
+**Total ranges:** 6
+
+<details>
+<summary>View Commoncrawl IP ranges</summary>
+
+#### CCBot
+
+- **Source:** [https://index.commoncrawl.org/ccbot.json](https://index.commoncrawl.org/ccbot.json)
+- **Last updated:** `2026-05-15T11:01:43Z`
+- **Range count:** 6
+
+```
+18.97.14.80/29
+18.97.14.88/30
+18.97.9.168/29
+2600:1f28:365:80b0::/60
+3.41.188.32/29
+98.85.178.216/32```
+
+**Full list:** [`ranges/commoncrawl.txt`](ranges/commoncrawl.txt)
+
+</details>
+
+### Duckduckgo
+
+**Total ranges:** 320
+
+<details>
+<summary>View Duckduckgo IP ranges</summary>
+
+#### DuckAssistBot
+
+- **Source:** [https://duckduckgo.com/duckassistbot.json](https://duckduckgo.com/duckassistbot.json)
+- **Last updated:** `2026-05-12T12:00:00.000000`
+- **Range count:** 320
+
+```
+104.43.54.127/32
+104.43.55.116/32
+104.43.55.117/32
+104.43.55.166/32
+104.43.55.167/32
+108.141.83.74/32
+128.203.132.152/32
+13.86.35.212/32
+13.89.106.77/32
+130.107.228.224/32
+... and 310 more
+```
+
+**Full list:** [`ranges/duckduckgo.txt`](ranges/duckduckgo.txt)
 
 </details>
 
@@ -179,6 +282,41 @@ curl -O https://raw.githubusercontent.com/rxerium/ai-bot-ip-ranges/main/ranges/o
 
 </details>
 
+### Mistral
+
+**Total ranges:** 6
+
+<details>
+<summary>View Mistral IP ranges</summary>
+
+#### MistralAI-Index
+
+- **Source:** [https://mistral.ai/mistralai-index-ips.json](https://mistral.ai/mistralai-index-ips.json)
+- **Last updated:** `2026-04-19T12:00:00.000000`
+- **Range count:** 2
+
+```
+135.225.57.92/32
+20.240.192.194/32```
+
+**Full list:** [`ranges/mistral.txt`](ranges/mistral.txt)
+
+#### MistralAI-User
+
+- **Source:** [https://mistral.ai/mistralai-user-ips.json](https://mistral.ai/mistralai-user-ips.json)
+- **Last updated:** `2025-02-19T12:00:00.000000`
+- **Range count:** 4
+
+```
+20.240.160.1/32
+20.240.160.161/32
+20.240.194.83/32
+51.12.243.114/32```
+
+**Full list:** [`ranges/mistral.txt`](ranges/mistral.txt)
+
+</details>
+
 ### Openai
 
 **Total ranges:** 268
@@ -275,8 +413,8 @@ curl -O https://raw.githubusercontent.com/rxerium/ai-bot-ip-ranges/main/ranges/o
 
 ## Summary
 
-- **Total unique ranges:** 1953
-- **Providers tracked:** 5
+- **Total unique ranges:** 2297
+- **Providers tracked:** 11
 - **Update frequency:** Weekly (every Monday)
 
 ## Verification
@@ -288,6 +426,17 @@ curl -O https://raw.githubusercontent.com/rxerium/ai-bot-ip-ranges/main/ranges/o
 3. **IP range** - Confirm IP is in published ranges
 
 User-Agent headers can be spoofed easily, so multi-factor verification is recommended.
+
+## Configuration Examples
+
+Ready-to-use configuration snippets for popular platforms:
+
+- **[Nginx](configs/nginx-block.conf)** - Block AI bots with IP verification
+- **[Apache](configs/apache-htaccess)** - .htaccess rules for blocking
+- **[Cloudflare Workers](configs/cloudflare-worker.js)** - Edge worker implementation
+- **[Python Verification](configs/python-verification.py)** - Multi-factor bot verification script
+
+See the [`configs/`](configs/) directory for complete examples.
 
 ## Data Sources
 

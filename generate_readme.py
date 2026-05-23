@@ -62,9 +62,18 @@ def generate_readme():
         print("❌ No data found. Run fetch_ranges.py first.")
         return
 
+    # Count total providers and ranges
+    total_providers = len(
+        [p for p in data["providers"].keys() if count_ranges(data["providers"][p]) > 0]
+    )
+    total_ranges_count = sum(count_ranges(p) for p in data["providers"].values())
+
     readme = """# AI Bot IP Ranges
 
 [![Update IP Ranges](https://github.com/rxerium/ai-bot-ip-ranges/actions/workflows/update-ranges.yml/badge.svg)](https://github.com/rxerium/ai-bot-ip-ranges/actions/workflows/update-ranges.yml)
+[![Total Ranges](https://img.shields.io/badge/Total_Ranges-{badge_total}-blue)](https://github.com/rxerium/ai-bot-ip-ranges)
+[![Providers](https://img.shields.io/badge/Providers-{badge_providers}-green)](https://github.com/rxerium/ai-bot-ip-ranges)
+[![Last Check](https://img.shields.io/badge/Last_Check-{badge_date}-brightgreen)](https://github.com/rxerium/ai-bot-ip-ranges)
 
 A collection of official IP ranges for AI bot crawlers from major providers.
 
@@ -79,6 +88,15 @@ This repository tracks and aggregates IP address ranges published by AI provider
 - Security monitoring
 
 **Last updated:** `{last_updated}`
+
+## Statistics
+
+| Metric | Count |
+|--------|-------|
+| **Total Providers** | {stats_providers} |
+| **Total IP Ranges** | {stats_ranges} |
+| **Update Frequency** | Weekly (Monday 00:00 UTC) |
+| **Last Check** | {stats_last_check} |
 
 ## Quick Start
 
@@ -113,8 +131,19 @@ curl -O https://raw.githubusercontent.com/rxerium/ai-bot-ip-ranges/main/ranges/o
 
     total_ranges = sum(count_ranges(p) for p in data["providers"].values())
 
+    # Format date for badge
+    badge_date = datetime.fromisoformat(
+        data["last_updated"].replace("Z", "+00:00")
+    ).strftime("%Y--%m--%d")
+
     readme = readme.format(
+        badge_total=total_ranges_count,
+        badge_providers=total_providers,
+        badge_date=badge_date,
         last_updated=data["last_updated"],
+        stats_providers=total_providers,
+        stats_ranges=total_ranges_count,
+        stats_last_check=data["last_updated"],
         provider_table="\n".join(provider_table_rows) + "\n",
         total_ranges=total_ranges,
     )
@@ -143,6 +172,17 @@ curl -O https://raw.githubusercontent.com/rxerium/ai-bot-ip-ranges/main/ranges/o
 3. **IP range** - Confirm IP is in published ranges
 
 User-Agent headers can be spoofed easily, so multi-factor verification is recommended.
+
+## Configuration Examples
+
+Ready-to-use configuration snippets for popular platforms:
+
+- **[Nginx](configs/nginx-block.conf)** - Block AI bots with IP verification
+- **[Apache](configs/apache-htaccess)** - .htaccess rules for blocking
+- **[Cloudflare Workers](configs/cloudflare-worker.js)** - Edge worker implementation
+- **[Python Verification](configs/python-verification.py)** - Multi-factor bot verification script
+
+See the [`configs/`](configs/) directory for complete examples.
 
 ## Data Sources
 

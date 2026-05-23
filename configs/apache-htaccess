@@ -1,0 +1,62 @@
+# Apache .htaccess configuration to block AI bot crawlers
+# Place this in your .htaccess file or Apache configuration
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Block OpenAI bots
+    RewriteCond %{HTTP_USER_AGENT} GPTBot [NC,OR]
+    RewriteCond %{HTTP_USER_AGENT} ChatGPT-User [NC,OR]
+    
+    # Block Anthropic bots
+    RewriteCond %{HTTP_USER_AGENT} ClaudeBot [NC,OR]
+    RewriteCond %{HTTP_USER_AGENT} Claude-User [NC,OR]
+    RewriteCond %{HTTP_USER_AGENT} Claude-SearchBot [NC,OR]
+    
+    # Block Google AI bots
+    RewriteCond %{HTTP_USER_AGENT} Google-Agent [NC,OR]
+    
+    # Block Microsoft bots
+    RewriteCond %{HTTP_USER_AGENT} Bingbot [NC,OR]
+    
+    # Block Perplexity bots
+    RewriteCond %{HTTP_USER_AGENT} PerplexityBot [NC,OR]
+    RewriteCond %{HTTP_USER_AGENT} Perplexity-User [NC,OR]
+    
+    # Block Amazon bots
+    RewriteCond %{HTTP_USER_AGENT} Amazonbot [NC,OR]
+    RewriteCond %{HTTP_USER_AGENT} Amzn-SearchBot [NC,OR]
+    RewriteCond %{HTTP_USER_AGENT} Amzn-User [NC,OR]
+    
+    # Block Apple bots
+    RewriteCond %{HTTP_USER_AGENT} Applebot [NC,OR]
+    
+    # Block CommonCrawl
+    RewriteCond %{HTTP_USER_AGENT} CCBot [NC,OR]
+    
+    # Block DuckDuckGo AI bot
+    RewriteCond %{HTTP_USER_AGENT} DuckAssistBot [NC,OR]
+    
+    # Block Meta bots
+    RewriteCond %{HTTP_USER_AGENT} meta-externalagent [NC,OR]
+    RewriteCond %{HTTP_USER_AGENT} meta-webindexer [NC,OR]
+    RewriteCond %{HTTP_USER_AGENT} meta-externalfetcher [NC,OR]
+    
+    # Block Mistral bots (remove trailing OR on last entry)
+    RewriteCond %{HTTP_USER_AGENT} MistralAI-Index [NC,OR]
+    RewriteCond %{HTTP_USER_AGENT} MistralAI-User [NC]
+    
+    # Return 403 Forbidden
+    RewriteRule .* - [F,L]
+</IfModule>
+
+# Alternative: Block by IP ranges (requires mod_authz_core)
+# Note: Update paths to your actual ranges directory
+#<IfModule mod_authz_core.c>
+#    <RequireAll>
+#        Require all granted
+#        Require not ip 20.42.10.176/28
+#        Require not ip 172.203.190.128/27
+#        # Add more IP ranges from ranges/*.txt files
+#    </RequireAll>
+#</IfModule>
