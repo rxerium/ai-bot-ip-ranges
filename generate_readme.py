@@ -46,7 +46,9 @@ def generate_provider_section(provider, provider_data):
                 section += f"\n... and {len(bot_data['prefixes']) - 10} more\n"
             section += "```\n\n"
 
-    section += f"**📄 Full list:** [`ranges/{provider}.txt`](ranges/{provider}.txt)\n\n"
+        section += (
+            f"**Full list:** [`ranges/{provider}.txt`](ranges/{provider}.txt)\n\n"
+        )
     section += "</details>\n"
 
     return section
@@ -70,11 +72,11 @@ A collection of official IP ranges for AI bot crawlers from major providers.
 
 This repository tracks and aggregates IP address ranges published by AI providers for their web crawlers. These ranges are useful for:
 
-- ✅ Verifying legitimate bot traffic
-- 🛡️ Configuring firewall rules
-- 📊 Analytics filtering
-- 🚫 Selective bot blocking
-- 🔍 Security monitoring
+- Verifying legitimate bot traffic
+- Configuring firewall rules
+- Analytics filtering
+- Selective bot blocking
+- Security monitoring
 
 **Last updated:** `{last_updated}`
 
@@ -132,38 +134,6 @@ curl -O https://raw.githubusercontent.com/rxerium/ai-bot-ip-ranges/main/ranges/o
 - **Providers tracked:** {len(data["providers"])}
 - **Update frequency:** Weekly (every Monday)
 
-## Usage Examples
-
-### Nginx
-
-```nginx
-# Allow OpenAI bots
-include /path/to/openai.txt;
-allow all;
-```
-
-### Apache
-
-```apache
-# Block all AI bots
-Include /path/to/all.txt
-Deny from all
-```
-
-### Python
-
-```python
-import ipaddress
-
-def is_ai_bot(ip_address):
-    with open('ranges/all.txt') as f:
-        for line in f:
-            network = ipaddress.ip_network(line.strip())
-            if ipaddress.ip_address(ip_address) in network:
-                return True
-    return False
-```
-
 ## Verification
 
 **Important:** IP ranges alone are not sufficient for bot verification. Always combine with:
@@ -177,12 +147,6 @@ User-Agent headers can be spoofed easily, so multi-factor verification is recomm
 ## Data Sources
 
 All IP ranges are fetched directly from official provider endpoints. See [`fetch_ranges.py`](fetch_ranges.py) for the complete list of sources.
-
-## Updates
-
-- Automatically updated every **Monday at 00:00 UTC**
-- Changes are committed only when ranges actually update
-- Manual updates can be triggered via [Actions](https://github.com/rxerium/ai-bot-ip-ranges/actions)
 
 ## Contributing
 

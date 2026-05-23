@@ -8,11 +8,11 @@ A collection of official IP ranges for AI bot crawlers from major providers.
 
 This repository tracks and aggregates IP address ranges published by AI providers for their web crawlers. These ranges are useful for:
 
-- ✅ Verifying legitimate bot traffic
-- 🛡️ Configuring firewall rules
-- 📊 Analytics filtering
-- 🚫 Selective bot blocking
-- 🔍 Security monitoring
+- Verifying legitimate bot traffic
+- Configuring firewall rules
+- Analytics filtering
+- Selective bot blocking
+- Security monitoring
 
 **Last updated:** `2026-05-23T09:01:28.896616Z`
 
@@ -69,7 +69,7 @@ curl -O https://raw.githubusercontent.com/rxerium/ai-bot-ip-ranges/main/ranges/o
 ... and 10 more
 ```
 
-**📄 Full list:** [`ranges/anthropic.txt`](ranges/anthropic.txt)
+**Full list:** [`ranges/anthropic.txt`](ranges/anthropic.txt)
 
 </details>
 
@@ -100,6 +100,8 @@ curl -O https://raw.githubusercontent.com/rxerium/ai-bot-ip-ranges/main/ranges/o
 ... and 301 more
 ```
 
+**Full list:** [`ranges/google.txt`](ranges/google.txt)
+
 #### Google-Special-Crawlers
 
 - **Source:** [https://developers.google.com/static/search/apis/ipranges/special-crawlers.json](https://developers.google.com/static/search/apis/ipranges/special-crawlers.json)
@@ -119,6 +121,8 @@ curl -O https://raw.githubusercontent.com/rxerium/ai-bot-ip-ranges/main/ranges/o
 192.178.16.128/27
 ... and 256 more
 ```
+
+**Full list:** [`ranges/google.txt`](ranges/google.txt)
 
 #### Google-User-Triggered
 
@@ -140,7 +144,7 @@ curl -O https://raw.githubusercontent.com/rxerium/ai-bot-ip-ranges/main/ranges/o
 ... and 1038 more
 ```
 
-**📄 Full list:** [`ranges/google.txt`](ranges/google.txt)
+**Full list:** [`ranges/google.txt`](ranges/google.txt)
 
 </details>
 
@@ -171,7 +175,7 @@ curl -O https://raw.githubusercontent.com/rxerium/ai-bot-ip-ranges/main/ranges/o
 ... and 18 more
 ```
 
-**📄 Full list:** [`ranges/microsoft.txt`](ranges/microsoft.txt)
+**Full list:** [`ranges/microsoft.txt`](ranges/microsoft.txt)
 
 </details>
 
@@ -202,6 +206,8 @@ curl -O https://raw.githubusercontent.com/rxerium/ai-bot-ip-ranges/main/ranges/o
 ... and 11 more
 ```
 
+**Full list:** [`ranges/openai.txt`](ranges/openai.txt)
+
 #### ChatGPT-User
 
 - **Source:** [https://openai.com/chatgpt-user.json](https://openai.com/chatgpt-user.json)
@@ -222,7 +228,7 @@ curl -O https://raw.githubusercontent.com/rxerium/ai-bot-ip-ranges/main/ranges/o
 ... and 237 more
 ```
 
-**📄 Full list:** [`ranges/openai.txt`](ranges/openai.txt)
+**Full list:** [`ranges/openai.txt`](ranges/openai.txt)
 
 </details>
 
@@ -249,6 +255,8 @@ curl -O https://raw.githubusercontent.com/rxerium/ai-bot-ip-ranges/main/ranges/o
 3.224.62.45/32
 3.231.139.107/32```
 
+**Full list:** [`ranges/perplexity.txt`](ranges/perplexity.txt)
+
 #### Perplexity-User
 
 - **Source:** [https://perplexity.ai/perplexity-user.json](https://perplexity.ai/perplexity-user.json)
@@ -261,7 +269,7 @@ curl -O https://raw.githubusercontent.com/rxerium/ai-bot-ip-ranges/main/ranges/o
 34.193.163.52/32
 44.208.221.197/32```
 
-**📄 Full list:** [`ranges/perplexity.txt`](ranges/perplexity.txt)
+**Full list:** [`ranges/perplexity.txt`](ranges/perplexity.txt)
 
 </details>
 
@@ -270,38 +278,6 @@ curl -O https://raw.githubusercontent.com/rxerium/ai-bot-ip-ranges/main/ranges/o
 - **Total unique ranges:** 1953
 - **Providers tracked:** 5
 - **Update frequency:** Weekly (every Monday)
-
-## Usage Examples
-
-### Nginx
-
-```nginx
-# Allow OpenAI bots
-include /path/to/openai.txt;
-allow all;
-```
-
-### Apache
-
-```apache
-# Block all AI bots
-Include /path/to/all.txt
-Deny from all
-```
-
-### Python
-
-```python
-import ipaddress
-
-def is_ai_bot(ip_address):
-    with open('ranges/all.txt') as f:
-        for line in f:
-            network = ipaddress.ip_network(line.strip())
-            if ipaddress.ip_address(ip_address) in network:
-                return True
-    return False
-```
 
 ## Verification
 
@@ -316,12 +292,6 @@ User-Agent headers can be spoofed easily, so multi-factor verification is recomm
 ## Data Sources
 
 All IP ranges are fetched directly from official provider endpoints. See [`fetch_ranges.py`](fetch_ranges.py) for the complete list of sources.
-
-## Updates
-
-- Automatically updated every **Monday at 00:00 UTC**
-- Changes are committed only when ranges actually update
-- Manual updates can be triggered via [Actions](https://github.com/rxerium/ai-bot-ip-ranges/actions)
 
 ## Contributing
 
